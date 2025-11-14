@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Guess the Word Game</title>
+</head>
+<body>
+  <h2>Guess the Word Game</h2>
+
+  <p id="word"></p>
+  <p>Attempts left: <span id="tries">3</span></p>
+
+  <input type="text" id="guess" maxlength="1" placeholder="Enter a letter">
+  <button onclick="check()">Guess</button>
+  <p id="msg"></p>
+
+  <script>
+    var words = ["APPLE", "MOUSE", "LIGHT", "BRAIN", "MUSIC"];
+    var word = words[Math.floor(Math.random() * words.length)];
+    var arr = [];
+    var tries = 3;
+
+    for (var i = 0; i < word.length; i++) {
+      arr[i] = "_";
+    }
+
+    for (var i = 0; i < 2; i++) {
+      var pos = Math.floor(Math.random() * word.length);
+      arr[pos] = word[pos];
+    }
+
+    document.getElementById("word").innerHTML = arr.join(" ");
+
+    function check() {
+      var ch = document.getElementById("guess").value.toUpperCase();
+      document.getElementById("guess").value = "";
+
+      if (ch.length != 1 || ch < "A" || ch > "Z") {
+        alert("Enter only A–Z letter!");
+        return;
+      }
+
+      var found = false;
+      for (var i = 0; i < word.length; i++) {
+        if (word[i] == ch) {
+          arr[i] = ch;
+          found = true;
+        }
+      }
+
+      if (!found) {
+        tries = tries - 1;
+        document.getElementById("tries").innerHTML = tries;
+      }
+
+      document.getElementById("word").innerHTML = arr.join(" ");
+
+      if (arr.join("") == word) {
+        document.getElementById("msg").innerHTML = "You Won! Word: " + word;
+      } else if (tries == 0) {
+        document.getElementById("msg").innerHTML = "You Lost! Word: " + word;
+      }
+    }
+  </script>
+</body>
+</html>
