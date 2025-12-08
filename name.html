@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Luck Meter Game</h2>
+
+    Enter Your Name : 
+    <br>
+
+    <input type="text" id="name">
+    <br><br>
+    <button onclick="checkLuck()">Check Your Luck..</button>
+    <h3 id="result"></h3>
+
+    <script>
+        function checkLuck()
+        {
+            var name = document.getElementById("name").value;
+
+        if(name == "")
+        {
+            document.getElementById("result").innerHTML = "Please Enter Any Name..!!";
+        }
+        else
+        {
+            // random number 1 to 100 
+            var luck = Math.floor(Math.random() * 100) + 1;
+
+        if(luck < 40)
+        {
+            document.getElementById("result").innerHTML = name + " Your Luck Today is " + luck + "% (Bad Day..!!)";
+        }
+        else if(luck >= 40 && luck < 70)
+        {
+            document.getElementById("result").innerHTML = name + " Your Luck Today is " + luck + "% (Normal Day..!!)";
+        }
+        else
+        {
+            document.getElementById("result").innerHTML = name + " Your Luck Today is " + luck + "% (Lucky Day..!!)";
+        }
+        }
+        }
+    </script>
+</body>
+</html>
